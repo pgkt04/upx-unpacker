@@ -12,6 +12,9 @@ else()
     target_compile_options(upx-unpacker PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
+install(TARGETS upx-unpacker RUNTIME DESTINATION .)
+install(FILES README.md LICENSE DESTINATION .)
+
 include(CTest)
 if(BUILD_TESTING)
     find_package(Python3 QUIET COMPONENTS Interpreter)
