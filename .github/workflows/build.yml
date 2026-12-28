@@ -27,8 +27,6 @@ jobs:
             target: linux-x64
           - runner: windows-2025
             target: windows-x64
-          - runner: macos-15
-            target: macos-arm64
     defaults:
       run:
         shell: bash
@@ -89,7 +87,7 @@ jobs:
           [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$GITHUB_SHA" ]]
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)" == "$GITHUB_SHA" ]]
-          files=(upx-unpacker-windows-x64.zip upx-unpacker-linux-x64.tar.gz upx-unpacker-macos-arm64.tar.gz)
+          files=(upx-unpacker-windows-x64.zip upx-unpacker-linux-x64.tar.gz)
           for file in "${files[@]}"; do
             [[ -f "$file" && -s "$file" && ! -L "$file" ]]
           done
